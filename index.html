@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#536438">
+  <title>AfiyaCare - Medicine Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="brand">
+      <div class="brand-logo">A+</div>
+      <div>
+        <h2>AfiyaCare</h2>
+        <small>Medicine Store</small>
+      </div>
+    </div>
+
+    <button class="header-cart" onclick="showPage('cart')">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay" onclick="toggleMenu(false)"></div>
+
+  <!-- Sidebar -->
+  <aside id="sideMenu" class="side-menu">
+    <div class="side-brand">
+      <div class="brand-logo">A+</div>
+      <div>
+        <h2>AfiyaCare</h2>
+        <small>Your Medicine Partner</small>
+      </div>
+    </div>
+
+    <nav class="side-links">
+      <button onclick="showPage('home')">⌂ Home</button>
+      <button onclick="showPage('all')">▦ All Medicines</button>
+      <button onclick="showPage('cart')">🛒 My Cart</button>
+      <button onclick="showPage('orders')">▤ My Orders</button>
+      <button onclick="showPage('profile')">♙ My Account</button>
+      <button onclick="showPage('login')">⇥ Login / Register</button>
+    </nav>
+
+    <div class="side-footer">AfiyaCare © 2026</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-tag">YOUR HEALTH, OUR CARE</span>
+          <h1>Medicine shopping<br>made easier.</h1>
+          <p>Find your medicines and order from home.</p>
+        </div>
+
+        <div class="hero-search">
+          <span>⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search medicine..."
+            onkeydown="if(event.key==='Enter'){document.getElementById('allSearch').value=this.value;showPage('all');searchMedicine();}"
+          >
+          <button onclick="document.getElementById('allSearch').value=document.getElementById('searchInput').value;showPage('all');searchMedicine();">
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured -->
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">HANDPICKED FOR YOU</span>
+          <h2>Featured Medicines</h2>
+        </div>
+      </div>
+
+      <div id="slider" class="slider">
+        <div class="loading">Loading featured medicines...</div>
+      </div>
+
+      <!-- Categories -->
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BROWSE BY TYPE</span>
+          <h2>Categories</h2>
+        </div>
+      </div>
+
+      <div class="categories">
+        <button class="cat active" onclick="setCategory('All',this)">All</button>
+        <button class="cat" onclick="setCategory('Tablet',this)">Tablet</button>
+        <button class="cat" onclick="setCategory('Capsule',this)">Capsule</button>
+        <button class="cat" onclick="setCategory('Syrup',this)">Syrup</button>
+        <button class="cat" onclick="setCategory('Injection',this)">Injection</button>
+        <button class="cat" onclick="setCategory('Others',this)">Others</button>
+      </div>
+
+      <!-- Popular -->
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+          <h2>Popular Medicines</h2>
+        </div>
+        <button class="text-btn" onclick="showPage('all')">View All →</button>
+      </div>
+
+      <div id="homeProducts" class="product-grid">
+        <div class="loading">Loading medicines...</div>
+      </div>
+
+    </section>
+
+    <!-- ALL MEDICINES -->
+    <section id="all" class="page">
+
+      <div class="page-heading">
+        <span class="eyebrow">AFIYACARE COLLECTION</span>
+        <h1>All Medicines</h1>
+        <p>Search and find your required medicine.</p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          id="allSearch"
+          type="search"
+          placeholder="Medicine name, generic or manufacturer..."
+        >
+      </div>
+
+      <div id="allProducts" class="product-grid"></div>
+
+      <button id="loadMore" class="load-more" onclick="loadMore()" style="display:none">
+        Load More Medicines
+      </button>
+
+    </section>
+
+    <!-- MEDICINE DETAILS -->
+    <section id="details" class="page">
+      <button class="back-btn" onclick="showPage('all')">← Back to Medicines</button>
+      <div id="detailsContent"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="page">
+      <div class="page-heading">
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h1>My Cart</h1>
+        <p>Review your selected medicines.</p>
+      </div>
+
+      <div id="cartContent"></div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkout" class="page">
+      <div class="page-heading">
+        <span class="eyebrow">ALMOST THERE</span>
+        <h1>Checkout</h1>
+        <p>Enter your delivery information.</p>
+      </div>
+
+      <form id="checkoutForm" class="form-panel">
+        <label for="customerName">Full Name</label>
+        <input id="customerName" name="customer_name" required placeholder="Your name">
+
+        <label for="customerPhone">Mobile Number</label>
+        <input id="customerPhone" name="phone" type="tel" required placeholder="01XXXXXXXXX">
+
+        <label for="customerAddress">Delivery Address</label>
+        <textarea id="customerAddress" name="address" required placeholder="Your full address"></textarea>
+
+        <div class="checkout-total">
+          <span>Order Total</span>
+          <strong id="checkoutTotal">৳0.00</strong>
+        </div>
+
+        <button type="submit" class="primary-btn">Place Order</button>
+      </form>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="page">
+      <div class="page-heading">
+        <span class="eyebrow">ORDER TRACKING</span>
+        <h1>My Orders</h1>
+        <p>Your order history and delivery status.</p>
+      </div>
+
+      <div class="empty">Please login to view your orders.</div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page">
+      <div class="page-heading">
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h1>My Account</h1>
+      </div>
+
+      <div class="panel account-panel">
+        <div class="account-icon">♙</div>
+        <h3>Welcome to AfiyaCare</h3>
+        <p>Login to manage your profile and orders.</p>
+        <button class="primary-btn" onclick="showPage('login')">Login / Register</button>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="page">
+      <div class="page-heading">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h1>Login / Register</h1>
+        <p>Access your AfiyaCare account.</p>
+      </div>
+
+      <form id="loginForm" class="form-panel">
+        <label for="loginPhone">Mobile Number</label>
+        <input id="loginPhone" type="tel" required placeholder="01XXXXXXXXX">
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required placeholder="Enter password">
+
+        <button type="submit" class="primary-btn">Login</button>
+        <p class="form-note">Registration will be available soon.</p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav active" data-page="home" onclick="showPage('home')">
+      <span>⌂</span>Home
+    </button>
+
+    <button class="nav" data-page="all" onclick="showPage('all')">
+      <span>▦</span>Medicines
+    </button>
+
+    <button class="nav" data-page="cart" onclick="showPage('cart')">
+      <span>🛒</span>Cart
+    </button>
+
+    <button class="nav" data-page="orders" onclick="showPage('orders')">
+      <span>▤</span>Orders
+    </button>
+
+    <button class="nav" data-page="profile" onclick="showPage('profile')">
+      <span>♙</span>Account
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
